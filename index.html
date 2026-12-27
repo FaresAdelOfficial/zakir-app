@@ -9,7 +9,7 @@
 <meta name="description" content="تطبيق ذكِّر: أذكار عائمة فوق التطبيقات، سبحة إلكترونية، 10 أقسام أذكار، يعمل بدون إنترنت وحجمه أقل من 1 ميجا." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Almarai:wght@700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
   /* الأساس: الغامق التركوازي زي الهاتف والتطبيق، على الكمبيوتر والهاتف،
      مهما كان وضع نظام التشغيل. والفاتح بديل بزر التبديل بس */
@@ -48,11 +48,18 @@
   .dev-name .sep{color:var(--teal);font-weight:400;margin:0 .18em}
   .dev-title{color:var(--teal);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;line-height:1.6;white-space:nowrap}
   @media (min-width:861px){
-    /* في الكمبيوتر زي الهاتف بالظبط: الركن الشمال فوق خالص، قصاد الشعار واسم
-       التطبيق على اليمين، ومش فوق الهاتفين — وبخط أكبر وأوضح */
-    .dev-block{top:54px;inset-inline-end:max(20px,calc((100% - 1240px)/2 + 20px))}
-    .dev-name{font-size:clamp(1.1rem,1.9vw,1.6rem);line-height:1.45}
-    .dev-title{font-size:clamp(1rem,1.5vw,1.3rem);line-height:1.55}
+    /* الكمبيوتر بس: الركن الشمال فوق خالص، قصاد الشعار واسم التطبيق على
+       اليمين، ومش فوق الهاتفين — وبخط كبير واحترافي يليق بالمطوّر.
+       الهاتف يفضل زي المنشور بالظبط من غير أي تكبير أو تغيير خط */
+    .dev-block{top:50px;inset-inline-end:max(20px,calc((100% - 1240px)/2 + 20px))}
+    .dev-name{font-family:"Almarai","IBM Plex Sans Arabic",sans-serif;
+      font-size:clamp(1.75rem,2.7vw,2.4rem);font-weight:800;line-height:1.35}
+    .dev-name [lang="en"]{letter-spacing:.045em}
+    .dev-name .sep{font-weight:700;margin:0 .22em}
+    .dev-title{font-family:"Almarai","IBM Plex Sans Arabic",sans-serif;
+      font-size:clamp(1.2rem,1.75vw,1.55rem);font-weight:700;line-height:1.5}
+    .dev-title::after{content:"";display:block;width:64px;height:3px;border-radius:999px;
+      background:var(--teal);margin:7px auto 0;opacity:.85}
   }
 
   /* ---------- hero ---------- */
@@ -247,7 +254,10 @@
     .chips{gap:14px}
     .chip{font-size:1.18rem;font-weight:600;line-height:1.65;padding:11px 28px}
     .closing{padding:52px 0 56px}
-    .closing p:not(.verse){font-size:1.18rem;line-height:1.9;margin-bottom:26px}
+    /* الجملة الأخيرة سطر واحد على الكمبيوتر بس، بحجم يتناسق مع عرض الشاشة
+       فلا تتكسر ولا تفيض؛ الهاتف يفضل زي المنشور بالظبط */
+    .closing p:not(.verse){font-size:min(1.18rem,calc((100vw - 80px)/46));
+      line-height:1.9;margin-bottom:26px;max-width:none;white-space:nowrap}
     .closing .btn-download{min-height:60px;padding:13px 34px;font-size:1.2rem}
     footer{font-size:1.08rem;padding:40px 0 50px}
   }
