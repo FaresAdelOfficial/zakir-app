@@ -44,13 +44,16 @@
   /* ---------- اسم المطوّر فوق الشمال (الإضافة الوحيدة على الأصل المنشور) ---------- */
   .dev-block{position:absolute;top:56px;z-index:5;text-align:center;pointer-events:none;
     inset-inline-end:max(20px,calc((100% - 1120px)/2 + 20px))}
-  .dev-name{color:var(--ink);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:700;line-height:1.5;white-space:nowrap}
+  /* خط الاسم ثابت دايمًا: El Messiri على الهاتف والكمبيوتر، بطلب فارس */
+  .dev-name{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;
+    color:var(--ink);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:700;line-height:1.5;white-space:nowrap}
   .dev-name .sep{color:var(--teal);font-weight:400;margin:0 .18em}
-  .dev-title{color:var(--teal);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;line-height:1.6;white-space:nowrap}
+  .dev-title{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;
+    color:var(--teal);font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;line-height:1.6;white-space:nowrap}
   @media (min-width:861px){
     /* الكمبيوتر بس: الركن الشمال فوق خالص، قصاد الشعار واسم التطبيق على
        اليمين، ومش فوق الهاتفين — وبخط كبير واحترافي يليق بالمطوّر.
-       الهاتف يفضل زي المنشور بالظبط من غير أي تكبير أو تغيير خط */
+       الهاتف بنفس خط El Messiri الثابت على الاسم، بحجمه المتناسق مع شاشته */
     .dev-block{top:50px;inset-inline-end:max(20px,calc((100% - 1240px)/2 + 20px))}
     .dev-name{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif;
       font-size:clamp(1.9rem,2.9vw,2.6rem);font-weight:700;line-height:1.4}
@@ -204,7 +207,8 @@
   .closing p{color:var(--muted);max-width:34em;margin:0 auto 20px;font-size:1.02rem}
   .closing .btn-download{min-height:50px;padding:10px 26px;font-size:1.05rem}
   footer{padding:34px 0 44px;text-align:center;color:var(--muted);border-top:1px solid var(--line)}
-  footer .dev{color:var(--ink);font-weight:600}
+  footer .dev-line{font-family:"El Messiri","IBM Plex Sans Arabic",sans-serif}
+  footer .dev{color:var(--ink);font-weight:700}
   footer .sadaqah{font-family:"Amiri",serif;font-size:1.25rem;color:var(--teal);margin:6px 0 2px}
 
   @media (min-width:861px){
@@ -465,7 +469,7 @@
 <footer>
   <div class="wrap">
     <div class="sadaqah">صدقة جارية لي ولكم، لا تنسونا من دعائكم</div>
-    <div>المبرمج والمطوّر <span class="dev">فارس عادل</span></div>
+    <div class="dev-line">المبرمج والمطوّر <span class="dev">فارس عادل</span></div>
   </div>
 </footer>
 
